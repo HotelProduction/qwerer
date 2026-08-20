@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Варварі — 14 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0f0d14;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ===== BACKGROUND ===== */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #ff4f91;
+    filter: blur(180px);
+    opacity: .13;
+    top: -150px;
+    left: -150px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #8b5cf6;
+    filter: blur(180px);
+    opacity: .12;
+    right: -200px;
+    bottom: -200px;
+    z-index: -1;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: appear 1.5s ease;
+}
+
+.small {
+    font-size: 14px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #ff8fba;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 13vw, 150px);
+    line-height: .9;
+    font-weight: 600;
+}
+
+h1 span {
+    color: #ff79ad;
+}
+
+.subtitle {
+    margin-top: 35px;
+    font-size: 18px;
+    color: #c8c2cc;
+    line-height: 1.7;
+}
+
+.scroll {
+    margin-top: 70px;
+    font-size: 13px;
+    color: #aaa;
+    animation: bounce 2s infinite;
+}
+
+/* ===== 14 ===== */
+
+.age-section {
+    padding: 130px 25px;
+    text-align: center;
+}
+
+.age {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(150px, 35vw, 350px);
+    line-height: .8;
+    color: transparent;
+    -webkit-text-stroke: 2px #ff6da7;
+    text-shadow: 0 0 80px rgba(255, 87, 150, .15);
+}
+
+.age-text {
+    margin-top: 40px;
+    font-size: 21px;
+    color: #ddd;
+}
+
+/* ===== PHOTOS ===== */
+
+.photos {
+    padding: 100px 6%;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    margin-bottom: 60px;
+}
+
+.gallery {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.photo {
+    height: 500px;
+    border-radius: 25px;
+    overflow: hidden;
+    position: relative;
+    background: #191620;
+}
+
+.photo:nth-child(2) {
+    transform: translateY(60px);
+}
+
+.photo:nth-child(3) {
+    transform: translateY(-20px);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .7s ease;
+}
+
+.photo:hover img {
+    transform: scale(1.07);
+}
+
+.photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.4),
+        transparent 50%
+    );
+}
+
+/* ===== WISHES ===== */
+
+.wishes {
+    padding: 160px 25px;
+    text-align: center;
+}
+
+.wishes-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.wish {
+    margin: 30px 0;
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 20px;
+    background: rgba(255,255,255,.025);
+    backdrop-filter: blur(10px);
+    transition: .4s;
+}
+
+.wish:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,105,160,.4);
+}
+
+.wish-number {
+    color: #ff75aa;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.wish p {
+    color: #d5d0d8;
+    line-height: 1.7;
+}
+
+/* ===== FINAL ===== */
+
+.final {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.final-box {
+    max-width: 750px;
+}
+
+.final h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(50px, 9vw, 100px);
+}
+
+.final h2 span {
+    color: #ff79ad;
+}
+
+.final p {
+    margin-top: 30px;
+    color: #bbb;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 45px;
+    padding: 16px 35px;
+    border-radius: 50px;
+    background: #ff6da7;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+    box-shadow: 0 10px 40px rgba(255,80,140,.25);
+}
+
+.button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 50px rgba(255,80,140,.4);
+}
+
+/* ===== HEARTS ===== */
+
+.heart {
+    position: fixed;
+    pointer-events: none;
+    animation: floatUp 4s linear forwards;
+    z-index: 100;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-100vh) scale(1.8);
+        opacity: 0;
+    }
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width: 700px) {
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .photo {
+        height: 430px;
+    }
+
+    .photo:nth-child(2),
+    .photo:nth-child(3) {
+        transform: none;
+    }
+
+    .section-title {
+        font-size: 38px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="small">
+            20 серпня · 2026
+        </div>
+
+        <h1>
+            Варвара<span>.</span>
+        </h1>
+
+        <div class="subtitle">
+            Сьогодні тобі вже 14.<br>
+            І це лише початок найцікавішої частини історії.
+        </div>
+
+        <div class="scroll">
+            ↓ гортай далі
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AGE -->
+
+<section class="age-section">
+
+    <div class="age">
+        14
+    </div>
+
+    <div class="age-text">
+        років — це вже серйозно 😌
+    </div>
+
+</section>
+
+
+<!-- PHOTOS -->
+
+<section class="photos">
+
+    <h2 class="section-title">
+        Кілька моментів ✨
+    </h2>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img src="photo1.jpg">
+        </div>
+
+        <div class="photo">
+            <img src="photo2.jpg">
+        </div>
+
+        <div class="photo">
+            <img src="photo3.jpg">
+        </div>
+
+        <div class="photo">
+            <img src="photo4.jpg">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WISHES -->
+
+<section class="wishes">
+
+    <h2 class="section-title">
+        Що хочеться побажати
+    </h2>
+
+    <div class="wishes-container">
+
+        <div class="wish">
+
+            <div class="wish-number">
+                01
+            </div>
+
+            <p>
+                Ніколи не втрачати свою індивідуальність.
+                Залишатися тією людиною, яку неможливо
+                сплутати ні з ким іншим.
+            </p>
+
+        </div>
+
+
+        <div class="wish">
+
+            <div class="wish-number">
+                02
+            </div>
+
+            <p>
+                Щоб поруч завжди були люди, з якими можна
+                сміятися до сліз, говорити про все на світі
+                і просто бути собою.
+            </p>
+
+        </div>
+
+
+        <div class="wish">
+
+            <div class="wish-number">
+                03
+            </div>
+
+            <p>
+                Побільше моментів, які хочеться фотографувати,
+                і поменше моментів, які хочеться забути.
+            </p>
+
+        </div>
+
+
+        <div class="wish">
+
+            <div class="wish-number">
+                04
+            </div>
+
+            <p>
+                Нехай здійснюється навіть те, про що ти
+                поки що нікому не розповідаєш.
+            </p>
+
+        </div>
+
+
+        <div class="wish">
+
+            <div class="wish-number">
+                05
+            </div>
+
+            <p>
+                І головне — нехай наступний рік твого життя
+                буде ще кращим за попередній.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section class="final">
+
+    <div class="final-box">
+
+        <h2>
+            Happy birthday,<br>
+            <span>Варвара 💗</span>
+        </h2>
+
+        <p>
+            14 — це тільки початок.<br>
+            Попереду ще стільки всього:
+            нових людей, поїздок, пригод, смішних історій
+            і моментів, про які потім згадуватимеш із посмішкою.
+            <br><br>
+            Нехай їх буде якомога більше.
+        </p>
+
+        <a href="#" class="button" onclick="celebrate(event)">
+            ✨ Натиснути
+        </a>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* ===== HEART EFFECT ===== */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = Math.random() > .5 ? "♡" : "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.bottom = "-30px";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    heart.style.color =
+        Math.random() > .5 ? "#ff79ad" : "#ffffff";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 4000);
+}
+
+
+/* ===== FINAL BUTTON ===== */
+
+function celebrate(e) {
+
+    e.preventDefault();
+
+    for(let i = 0; i < 35; i++) {
+
+        setTimeout(() => {
+            createHeart();
+        }, i * 80);
+
+    }
+
+    setTimeout(() => {
+
+        alert(
+            "💗 З ДНЕМ НАРОДЖЕННЯ, ВАРВАРА! 💗\n\n" +
+            "14 — твій рік. Нехай він буде незабутнім!"
+        );
+
+    }, 800);
+
+}
+
+
+/* Random hearts */
+
+setInterval(() => {
+
+    if(Math.random() > .65) {
+        createHeart();
+    }
+
+}, 1200);
+
+</script>
+
+</body>
+</html>
